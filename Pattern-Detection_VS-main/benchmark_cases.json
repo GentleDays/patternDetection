@@ -1,0 +1,14 @@
+[
+  {
+    "name": "brown_circle_case",
+    "input": "benchmarks/inbox/input_2026-03-25.jpg",
+    "template": "benchmarks/inbox/markup_brown_circle.png",
+    "expected": 86
+  },
+  {
+    "name": "line_pattern_case",
+    "input": "benchmarks/inbox/input_2026-03-25_b.jpg",
+    "template": "benchmarks/inbox/markup_line_pattern.jpg",
+    "expected": 81
+  }
+]
