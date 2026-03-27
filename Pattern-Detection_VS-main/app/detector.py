@@ -285,7 +285,7 @@ def _detect_on_page(image_bgr: np.ndarray, model: _TemplateModel, cfg: Detection
         edge_candidates = _edge_match_candidates(working_bgr, tmpl_mask, model, cfg)
         all_candidates.extend(edge_candidates)
 
-    final_candidates = _nms_groups(all_candidates, cfg.nms_iou_threshold)
+    final_candidates = _nms_groups(all_candidates, cfg.nms_iou_threshold, cfg.center_suppression_factor)
     
     # --- Post-NMS Color Penalty ---
     # We apply color checking here because cv2.kmeans inside the matching loops 
@@ -1201,14 +1201,15 @@ def _group_iou(a: _GroupCandidate, b: _GroupCandidate) -> float:
     return float(inter) / float(union)
 
 
-def _group_center_too_close(a: _GroupCandidate, b: _GroupCandidate) -> bool:
+def _group_center_too_close(a: _GroupCandidate, b: _GroupCandidate, factor: float) -> bool:
     ax = a.x + a.w / 2.0
     ay = a.y + a.h / 2.0
     bx = b.x + b.w / 2.0
     by = b.y + b.h / 2.0
     dist = float(np.hypot(ax - bx, ay - by))
     min_dim = float(min(a.w, a.h, b.w, b.h))
-    return dist < 0.9 * min_dim
+    scale_ratio = max(a.w * a.h, b.w * b.h) / float(max(1.0, min(a.w * a.h, b.w * b.h)))
+    return dist < factor * min_dim and scale_ratio < 1.8
 
 
 def _resolve_scope_polygon(

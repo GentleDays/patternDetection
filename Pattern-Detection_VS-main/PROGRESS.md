@@ -26,4 +26,5 @@
   - center-distance duplicate suppression relaxed for dense symbols
   - benchmark cases recorded in `benchmark_cases.json`
   - quick benchmark runner added in `benchmark_runner.py`
-- Immediate blocker: Python runtime on this host currently lacks a working pip/opencv setup, so benchmark execution is not yet available.
+- Python runtime is now usable.
+- Current focus is fixing detector regressions introduced during refactoring so benchmarks can complete successfully.

@@ -1,0 +1,24 @@
+.openclaw/
+AGENTS.md
+BOOTSTRAP.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+UAT.md
+USER.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Project runtime artifacts
+Pattern-Detection_VS-main/__pycache__/
+Pattern-Detection_VS-main/app/__pycache__/
+Pattern-Detection_VS-main/outputs/
+Pattern-Detection_VS-main/out.log
+Pattern-Detection_VS-main/.tmp/
